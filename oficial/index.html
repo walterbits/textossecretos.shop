@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assista Este Vídeo Até o Final</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Barra de Urgência */
+        .urgency-bar {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+            padding: 15px 20px;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+            }
+            50% {
+                box-shadow: 0 4px 25px rgba(255, 0, 0, 0.6);
+            }
+        }
+
+        .urgency-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .urgency-text {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 900px;
+            margin: 120px auto 50px;
+            padding: 20px;
+        }
+
+        /* Headline */
+        .headline {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .headline h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #ffff00;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .headline .subheadline {
+            font-size: 24px;
+            color: #fff;
+            font-weight: 300;
+            line-height: 1.4;
+        }
+
+        /* Container do Vídeo */
+        .video-container {
+            position: relative;
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(255, 255, 0, 0.3);
+            margin-bottom: 40px;
+            background: #000;
+            overflow: hidden;
+        }
+
+        /* Aviso abaixo do vídeo */
+        .video-warning {
+            text-align: center;
+            background: rgba(255, 0, 0, 0.1);
+            border-left: 4px solid #ff0000;
+            padding: 20px;
+            margin-bottom: 40px;
+            border-radius: 5px;
+        }
+
+        .video-warning p {
+            font-size: 18px;
+            color: #ff6666;
+            font-weight: bold;
+        }
+
+        /* CTA Button */
+        .cta-section {
+            text-align: center;
+            margin: 50px 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #00ff00, #00cc00);
+            color: #000;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 25px 60px;
+            text-decoration: none;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(0, 255, 0, 0.4);
+            transition: all 0.3s ease;
+            animation: btnPulse 2s infinite;
+        }
+
+        @keyframes btnPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .cta-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 255, 0, 0.6);
+        }
+
+        .cta-subtitle {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #aaa;
+        }
+
+        /* Benefícios */
+        .benefits {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 10px;
+            margin: 50px 0;
+        }
+
+        .benefits h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #ffff00;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: start;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            border-left: 4px solid #00ff00;
+        }
+
+        .benefit-icon {
+            font-size: 30px;
+            margin-right: 20px;
+            color: #00ff00;
+        }
+
+        .benefit-text h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .benefit-text p {
+            font-size: 16px;
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        /* Garantia */
+        .guarantee {
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 50px 0;
+            border: 2px solid #ffff00;
+        }
+
+        .guarantee-badge {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .guarantee h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #ffff00;
+        }
+
+        .guarantee p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: #999;
+            text-decoration: none;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .urgency-text {
+                font-size: 14px;
+            }
+
+            .headline h1 {
+                font-size: 28px;
+            }
+
+            .headline .subheadline {
+                font-size: 18px;
+            }
+
+            .cta-button {
+                font-size: 22px;
+                padding: 20px 40px;
+            }
+
+            .benefits {
+                padding: 25px;
+            }
+
+            .benefit-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .benefit-icon {
+                margin: 0 0 15px 0;
+            }
+        }
+
+        /* Efeito de scroll suave */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra de Urgência -->
+    <div class="urgency-bar">
+        <div class="urgency-content">
+            <div class="urgency-text" id="urgencyText">⚠️ Atenção: Esta Oferta Expira Hoje - 01 de Novembro de 2025</div>
+        </div>
+    </div>
+
+    <!-- Container Principal -->
+    <div class="container">
+        <!-- Headline -->
+        <div class="headline">
+            <h1>Descubra Como Conquistar Uma Mulher Através do Tinder, Instagram e Facebook Com as Mensagens Certas</h1>
+        </div>
+
+        <!-- Vídeo -->
+        <div class="video-container">
+            <!-- Cole aqui o código de incorporação do Vturb -->
+            <div id="vid_682982cd86d884d05663b736" style="position: relative; width: 100%; padding: 56.25% 0 0;"> <img id="thumb_682982cd86d884d05663b736" src="https://images.converteai.net/a74b87d4-c40b-40d0-90db-c7f5485873a8/players/682982cd86d884d05663b736/thumbnail.jpg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block;" alt="thumbnail"> <div id="backdrop_682982cd86d884d05663b736" style=" -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); position: absolute; top: 0; height: 100%; width: 100%; "></div> </div> <script type="text/javascript" id="scr_682982cd86d884d05663b736"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/a74b87d4-c40b-40d0-90db-c7f5485873a8/players/682982cd86d884d05663b736/player.js", s.async=!0,document.head.appendChild(s); </script>
+        </div>
+
+        <!-- CTA Principal -->
+        <div class="cta-section" style="display: none;">
+            <a href="#" class="cta-button" id="mainCTA" style="display: none;">Quero Garantir Minha Vaga Agora!</a>
+            <p class="cta-subtitle" style="display: none;">✓ Acesso imediato | ✓ Garantia de 7 dias | ✓ Suporte exclusivo</p>
+        </div>
+
+        <!-- Benefícios -->
+        <div class="benefits" style="display: none;">
+            <h2>O Que Você Vai Receber:</h2>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">✅</div>
+                <div class="benefit-text">
+                    <h3>Acesso Imediato</h3>
+                    <p>Comece agora mesmo, sem esperar. Todo o conteúdo disponível instantaneamente após a confirmação do pagamento.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">✅</div>
+                <div class="benefit-text">
+                    <h3>Método Comprovado</h3>
+                    <p>Sistema testado e aprovado por milhares de pessoas que já alcançaram resultados extraordinários.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">✅</div>
+                <div class="benefit-text">
+                    <h3>Suporte Exclusivo</h3>
+                    <p>Tire todas as suas dúvidas com nossa equipe especializada, pronta para te ajudar em cada etapa.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">✅</div>
+                <div class="benefit-text">
+                    <h3>Bônus Especiais</h3>
+                    <p>Receba materiais complementares exclusivos que vão acelerar ainda mais seus resultados.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Secundário -->
+        <div class="cta-section" style="display: none;">
+            <a href="#" class="cta-button">Sim, Eu Quero Começar Agora!</a>
+        </div>
+
+        <!-- Garantia -->
+        <div class="guarantee" style="display: none;">
+            <div class="guarantee-badge">🛡️</div>
+            <h2>Garantia Incondicional de 7 Dias</h2>
+            <p>Experimente sem riscos! Se você não ficar completamente satisfeito nos primeiros 7 dias, devolvemos 100% do seu investimento. Sem perguntas, sem burocracia.</p>
+        </div>
+
+        <!-- CTA Final -->
+        <div class="cta-section" style="display: none;">
+            <a href="#" class="cta-button">Garantir Minha Vaga com Desconto!</a>
+            <p class="cta-subtitle">⏰ Vagas limitadas - Garanta a sua agora!</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2025 Todos os direitos reservados.</p>
+        <p style="margin-top: 20px; line-height: 1.6;">
+            Este site não é afiliado ao Facebook ou a qualquer entidade do Facebook. Depois que você sair do Facebook, a responsabilidade não é deles e sim do nosso site. Fazemos todos os esforços para indicar claramente e mostrar todas as provas do produto e usamos resultados reais. Nós não vendemos o seu e-mail ou qualquer informação para terceiros. Jamais fazemos nenhum tipo de spam. Se você tiver alguma dúvida, sinta-se à vontade para usar o link de contato e falar conosco em horário comercial de Segunda a Sextas das 09h00 às 18h00. Lemos e respondemos todas as mensagens por ordem de chegada.
+        </p>
+    </div>
+
+    <script>
+        // Atualiza a data na barra de urgência
+        const months = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 
+                       'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+        const today = new Date();
+        const day = today.getDate();
+        const month = months[today.getMonth()];
+        const year = today.getFullYear();
+        
+        document.getElementById('urgencyText').textContent = 
+            `⚠️ Atenção: Esta Oferta Expira Hoje - ${day} de ${month} de ${year}`;
+    </script>
+</body>
+</html>
